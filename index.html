@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-base: #f2f4f8;
-      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --bg-elevated: rgba(255, 255, 255, 0.88);
       --bg-card: #ffffff;
       --bg-soft: #f7f9fc;
       --text-primary: #111827;
@@ -87,6 +87,8 @@
       gap: 10px;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     .brand-icon {
@@ -118,7 +120,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
+
+    .stat-chip.clickable { cursor: pointer; }
+    .stat-chip.clickable:active { transform: scale(0.95); }
 
     .stat-chip.admin {
       background: rgba(220, 38, 38, 0.1);
@@ -433,7 +441,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="secretBrandTrigger" title="Ağ Günlüğü">
+      <div class="brand" id="secretBrandTrigger" onclick="registerSecretTap()">
         <div class="brand-icon">
           <svg class="icon icon-lg" viewBox="0 0 24 24">
             <path d="M12 20h9"/>
@@ -452,7 +460,7 @@
           Yönetici Modu
         </span>
         <button type="button" class="pill-btn danger" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">Çıkış</button>
-        <span class="stat-chip" id="postCountChip">0 Kayıt</span>
+        <span class="stat-chip clickable" id="postCountChip" onclick="registerSecretTap()">0 Kayıt</span>
       </div>
     </div>
   </header>
@@ -579,6 +587,7 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSrPXG9ZnFit7yWBXT1uOP4P9BevYK2yJZtWgxkvsq8lN5dGh2RvlYUsrr40xubeGxHA/exec";
     const ADMIN_PIN = "2026";
+    const REQUIRED_TAPS = 3;
     const STORAGE_POSTS_KEY = "aile_ag_gunlugu_posts";
     const STORAGE_DELETED_KEY = "aile_ag_gunlugu_deleted_ids";
     const STORAGE_DRAFT_KEY = "aile_ag_gunlugu_draft_v1";
@@ -615,7 +624,7 @@
     function openAdminModal() {
       document.getElementById("adminPinInput").value = "";
       document.getElementById("adminModal").classList.add("open");
-      setTimeout(() => document.getElementById("adminPinInput").focus(), 80);
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
     }
 
     function closeAdminModal() {
@@ -643,15 +652,16 @@
       showToast("Yönetici modundan çıkıldı.");
     }
 
-    document.getElementById("secretBrandTrigger").addEventListener("click", () => {
+    function registerSecretTap() {
       secretTapCount++;
       clearTimeout(secretTapTimer);
-      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
-      if (secretTapCount >= 5) {
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2200);
+      if (secretTapCount >= REQUIRED_TAPS) {
         secretTapCount = 0;
+        clearTimeout(secretTapTimer);
         openAdminModal();
       }
-    });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
