@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Aile ve Kültür Atölyesi — Aile Blogu</title>
+  <title>Aile ve Kültür Atölyesi — Ağ Günlüğü</title>
   <style>
     :root {
-      --bg-base: #f5f5f7;
-      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-base: #f2f4f8;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
       --bg-card: #ffffff;
-      --bg-soft: #f9f9fb;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --text-tertiary: #86868b;
-      --accent-blue: #0071e3;
-      --accent-blue-hover: #0077ed;
-      --accent-green: #34c759;
-      --accent-orange: #ff9500;
-      --accent-red: #ff3b30;
-      --border-light: rgba(0, 0, 0, 0.08);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07);
-      --radius-xl: 22px;
-      --radius-lg: 16px;
+      --bg-soft: #f7f9fc;
+      --text-primary: #111827;
+      --text-secondary: #5b6472;
+      --text-tertiary: #8c95a6;
+      --accent: #0066ff;
+      --accent-hover: #0052cc;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: rgba(17, 24, 39, 0.08);
+      --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 14px 36px rgba(17, 24, 39, 0.08);
+      --shadow-lg: 0 28px 70px rgba(17, 24, 39, 0.18);
+      --radius-xl: 24px;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     html, body {
@@ -39,12 +39,25 @@
       max-width: 100vw;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(52, 199, 89, 0.08), transparent 34%),
+        radial-gradient(circle at 12% 10%, rgba(0, 102, 255, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.09), transparent 34%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100dvh;
     }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
 
     .topbar {
       position: sticky;
@@ -53,7 +66,7 @@
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
 
@@ -72,44 +85,49 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #34c759, #0071e3);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #0066ff);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 102, 255, 0.22);
+      transition: transform 0.2s var(--spring);
     }
 
-    .brand-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
+    .brand:active .brand-icon { transform: scale(0.92); }
+    .brand-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .brand-sub { font-size: 11.5px; color: var(--text-secondary); margin: 1px 0 0; }
 
-    .brand-sub {
-      font-size: 11.5px;
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .stat-chip {
+      background: #eef1f6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
-      margin: 1px 0 0;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .stat-chip.admin {
+      background: rgba(220, 38, 38, 0.1);
+      color: var(--danger);
     }
 
     .pill-btn {
-      border: 1px solid var(--border-light);
-      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-primary);
       padding: 8px 13px;
       border-radius: 999px;
@@ -120,32 +138,15 @@
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-sm);
-      text-decoration: none;
       transition: transform 0.16s var(--spring), background 0.16s, opacity 0.16s;
     }
 
-    .pill-btn:hover:not(:disabled) {
-      background: #ffffff;
-    }
-
-    .pill-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    .pill-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .pill-btn.primary {
-      background: var(--accent-blue);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .pill-btn.primary:hover:not(:disabled) {
-      background: var(--accent-blue-hover);
-    }
+    .pill-btn:hover:not(:disabled) { transform: translateY(-1px); background: #fff; }
+    .pill-btn:active:not(:disabled) { transform: scale(0.95); }
+    .pill-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .pill-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .pill-btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .pill-btn.danger { background: rgba(220, 38, 38, 0.09); color: var(--danger); border-color: rgba(220, 38, 38, 0.22); }
 
     .container {
       width: 100%;
@@ -154,26 +155,28 @@
       padding: 16px 14px calc(52px + env(safe-area-inset-bottom));
     }
 
-    .blog-grid {
+    .journal-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .blog-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 920px) { .journal-grid { grid-template-columns: 1fr; } }
 
     .card {
       width: 100%;
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 18px;
       box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.42s var(--spring);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card-header {
@@ -190,16 +193,9 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       margin: 0;
-    }
-
-    .stat-chip {
-      background: #f2f2f7;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .field-row {
@@ -209,15 +205,19 @@
       margin-bottom: 10px;
     }
 
-    @media (max-width: 540px) {
-      .field-row {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+
+    .label-mini {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
     }
 
     .apple-input, .apple-textarea, .apple-select {
       width: 100%;
-      border: 1.5px solid #e5e5ea;
+      border: 1.5px solid #e2e8f0;
       background: var(--bg-soft);
       border-radius: 13px;
       padding: 11px 13px;
@@ -228,52 +228,35 @@
     }
 
     .apple-input:focus, .apple-textarea:focus, .apple-select:focus {
-      border-color: var(--accent-blue);
+      border-color: var(--accent);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14);
     }
 
-    .apple-textarea {
-      min-height: 150px;
-      resize: vertical;
-      line-height: 1.58;
-    }
+    .apple-textarea { min-height: 150px; resize: vertical; line-height: 1.58; }
 
-    .label-mini {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .starter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0 12px;
-    }
+    .starter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
 
     .starter-pill {
-      border: 1px solid var(--border-light);
-      background: #f5f5f7;
+      border: 1px solid var(--border);
+      background: #f2f4f8;
       border-radius: 999px;
       padding: 6px 11px;
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s var(--spring);
     }
 
-    .starter-pill:hover {
-      background: #e8f2ff;
-      color: var(--accent-blue);
-    }
+    .starter-pill:hover { background: #e8f1ff; color: var(--accent); transform: translateY(-1px); }
 
     .sentence-meter {
       margin: 12px 0 14px;
-      background: #f5f5f7;
+      background: #f2f4f8;
       padding: 12px 14px;
       border-radius: 14px;
     }
@@ -289,24 +272,9 @@
       flex-wrap: wrap;
     }
 
-    .meter-bar {
-      height: 7px;
-      background: #e5e5ea;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent-orange);
-      border-radius: 999px;
-      transition: width 0.28s var(--spring), background 0.28s;
-    }
-
-    .meter-fill.ideal {
-      background: var(--accent-green);
-    }
+    .meter-bar { height: 7px; background: #dfe4ec; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; background: var(--warning); border-radius: 999px; transition: width 0.3s var(--spring), background 0.3s; }
+    .meter-fill.ideal { background: var(--success); }
 
     .filter-bar {
       display: grid;
@@ -315,11 +283,7 @@
       margin-bottom: 12px;
     }
 
-    @media (max-width: 540px) {
-      .filter-bar {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 540px) { .filter-bar { grid-template-columns: 1fr; } }
 
     .feed-list {
       display: flex;
@@ -332,11 +296,14 @@
 
     .post-card {
       background: var(--bg-soft);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      transition: transform 0.18s var(--spring);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s;
+      animation: fadeSlideUp 0.35s var(--spring);
     }
+
+    .post-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06); }
 
     .post-meta {
       display: flex;
@@ -347,24 +314,21 @@
       flex-wrap: wrap;
     }
 
-    .post-author {
-      font-weight: 700;
-      font-size: 13.5px;
-    }
+    .post-author { font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
 
     .post-topic {
       font-size: 11px;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(0, 113, 227, 0.1);
-      color: var(--accent-blue);
+      background: rgba(0, 102, 255, 0.1);
+      color: var(--accent);
     }
 
     .post-body {
       font-size: 14px;
       line-height: 1.58;
-      color: #2c2c2e;
+      color: #27303f;
       margin: 6px 0 10px;
       word-break: break-word;
       white-space: pre-line;
@@ -379,8 +343,10 @@
       color: var(--text-tertiary);
     }
 
+    .foot-actions { display: flex; align-items: center; gap: 6px; }
+
     .like-btn {
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text-primary);
       border-radius: 999px;
@@ -388,24 +354,57 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: transform 0.14s var(--spring), background 0.14s;
     }
 
-    .like-btn:active {
-      transform: scale(0.94);
+    .like-btn:active { transform: scale(0.92); }
+    .like-btn.liked { background: #fff0f0; border-color: rgba(220, 38, 38, 0.25); color: var(--danger); }
+    .like-btn.liked svg { fill: var(--danger); }
+
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-secondary); font-size: 13.5px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .like-btn.liked {
-      background: #fff0f0;
-      border-color: rgba(255, 59, 48, 0.25);
-      color: var(--accent-red);
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .empty-state {
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 380px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
       text-align: center;
-      padding: 28px 16px;
-      color: var(--text-secondary);
-      font-size: 13.5px;
+      animation: popIn 0.26s var(--spring);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #111827, #334155);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
     }
 
     .toast {
@@ -413,50 +412,60 @@
       bottom: calc(18px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: rgba(29, 29, 31, 0.95);
+      background: rgba(17, 24, 39, 0.95);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       z-index: 120;
       max-width: 90vw;
       text-align: center;
-      transition: transform 0.3s var(--spring);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      transition: transform 0.32s var(--spring);
       pointer-events: none;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">✍️</div>
+      <div class="brand" id="secretBrandTrigger" title="Ağ Günlüğü">
+        <div class="brand-icon">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
         <div>
-          <h1 class="brand-title">Aile Blogu</h1>
-          <p class="brand-sub">Sınıf Blog Yazma ve Paylaşım Sitesi</p>
+          <h1 class="brand-title">Ağ Günlüğü</h1>
+          <p class="brand-sub">Sınıf Ağ Günlüğü Yazma ve Paylaşım Platformu</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <span class="stat-chip" id="postCountChip">0 Yazı</span>
-        <a class="pill-btn" href="bulmaca.html">🧩 Bulmaca Sitesi</a>
+        <span class="stat-chip admin" id="adminBadge" style="display:none;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Yönetici Modu
+        </span>
+        <button type="button" class="pill-btn danger" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">Çıkış</button>
+        <span class="stat-chip" id="postCountChip">0 Kayıt</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="blog-grid">
-      <!-- Yazı Editörü -->
-      <section class="card" aria-label="Blog Yazı Formu">
+    <div class="journal-grid">
+      <section class="card" aria-label="Ağ Günlüğü Yazı Formu">
         <div class="card-header">
-          <h2 class="card-title">✍️ Aile Blogu Yaz</h2>
-          <span class="stat-chip" style="color:var(--accent-green);">● Taslak Otomatik Kaydedilir</span>
+          <h2 class="card-title">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Ağ Günlüğü Yaz
+          </h2>
+          <span class="stat-chip" style="color:var(--success);">Taslak Kaydedilir</span>
         </div>
 
         <div class="field-row">
@@ -471,8 +480,8 @@
         </div>
 
         <div style="margin-bottom: 10px;">
-          <label class="label-mini" for="blogTopic">Konu Seç</label>
-          <select id="blogTopic" class="apple-select" onchange="saveDraft()">
+          <label class="label-mini" for="journalTopic">Konu Seç</label>
+          <select id="journalTopic" class="apple-select" onchange="saveDraft()">
             <option value="Aile Neden Önemlidir?">Aile Neden Önemlidir?</option>
             <option value="Ailemle En Güzel Anım">Ailemle En Güzel Anım</option>
             <option value="Ailede Sevgi ve Dayanışma">Ailede Sevgi ve Dayanışma</option>
@@ -480,41 +489,56 @@
           </select>
         </div>
 
-        <span class="label-mini">Hızlı Cümle Başlangıçları (Tıkla Ekle)</span>
+        <span class="label-mini">Hızlı Cümle Başlangıçları</span>
         <div class="starter-pills">
-          <button type="button" class="starter-pill" onclick="appendStarter('Benim için aile, hayatımın en güvenli limanıdır. ')">+ Güvenli liman</button>
-          <button type="button" class="starter-pill" onclick="appendStarter('Ailemle birlikte vakit geçirmek bana her zaman mutluluk verir. ')">+ Birlikte vakit</button>
-          <button type="button" class="starter-pill" onclick="appendStarter('Zor zamanlarda birbirimize destek olmak aile bağlarımızı güçlendirir. ')">+ Dayanışma</button>
-          <button type="button" class="starter-pill" onclick="appendStarter('Büyüklerimizden öğrendiğimiz sevgi ve saygı değerleri geleceğimize ışık tutar. ')">+ Sevgi ve saygı</button>
+          <button type="button" class="starter-pill" onclick="appendStarter('Benim için aile, hayatımın en güvenli limanıdır. ')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Güvenli liman
+          </button>
+          <button type="button" class="starter-pill" onclick="appendStarter('Ailemle birlikte vakit geçirmek bana her zaman mutluluk verir. ')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Birlikte vakit
+          </button>
+          <button type="button" class="starter-pill" onclick="appendStarter('Zor zamanlarda birbirimize destek olmak aile bağlarımızı güçlendirir. ')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Dayanışma
+          </button>
+          <button type="button" class="starter-pill" onclick="appendStarter('Büyüklerimizden öğrendiğimiz sevgi ve saygı değerleri geleceğimize ışık tutar. ')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Sevgi ve saygı
+          </button>
         </div>
 
-        <label class="label-mini" for="blogText">Yazın (5–6 Cümle)</label>
-        <textarea id="blogText" class="apple-textarea" maxlength="2500" oninput="onTextInput()" placeholder="Ailen hakkındaki düşüncelerini 5-6 cümle halinde buraya yaz..."></textarea>
+        <label class="label-mini" for="journalText">Yazın (5-6 Cümle)</label>
+        <textarea id="journalText" class="apple-textarea" maxlength="2500" oninput="onTextInput()" placeholder="Ailen hakkındaki düşüncelerini 5-6 cümle halinde buraya yaz..."></textarea>
 
         <div class="sentence-meter">
           <div class="meter-top">
-            <span id="sentenceStatus">Cümle: 0 / 5–6</span>
-            <span id="sentenceHint" style="color:var(--text-secondary);">Hedef: 5–6 cümle</span>
+            <span id="sentenceStatus">Cümle: 0 / 5-6</span>
+            <span id="sentenceHint" style="color:var(--text-secondary);">Hedef: 5-6 cümle</span>
           </div>
-          <div class="meter-bar">
-            <div class="meter-fill" id="meterFill"></div>
-          </div>
+          <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="pill-btn primary" id="publishBtn" onclick="publishBlog()" style="flex:1; justify-content:center; padding:12px 16px; font-size:14.5px;">
-            🚀 Sınıf Panosunda Yayınla
+          <button type="button" class="pill-btn primary" id="publishBtn" onclick="publishEntry()" style="flex:1; justify-content:center; padding:12px 16px; font-size:14px;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Ağ Günlüğünde Yayınla
           </button>
-          <button type="button" class="pill-btn" onclick="copyBlogText()" style="padding:12px 14px;">📋 Kopyala</button>
+          <button type="button" class="pill-btn" onclick="copyEntryText()" style="padding:12px 14px;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Kopyala
+          </button>
           <button type="button" class="pill-btn" onclick="clearForm()" style="padding:12px 14px;">Temizle</button>
         </div>
       </section>
 
-      <!-- Sınıf Blog Panosu -->
-      <section class="card" aria-label="Sınıf Blog Panosu">
+      <section class="card" aria-label="Sınıf Ağ Günlüğü Panosu">
         <div class="card-header">
-          <h2 class="card-title">📌 Sınıf Blog Panosu</h2>
-          <button type="button" class="pill-btn" id="refreshBtn" onclick="loadPosts(true)">↻ Yenile</button>
+          <h2 class="card-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+            Sınıf Ağ Günlüğü Panosu
+          </h2>
+          <button type="button" class="pill-btn" id="refreshBtn" onclick="loadEntries(true)">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Yenile
+          </button>
         </div>
 
         <div class="filter-bar">
@@ -528,36 +552,113 @@
           </select>
         </div>
 
-        <div class="feed-list" id="blogFeed">
-          <div class="empty-state">Yazılar yükleniyor...</div>
+        <div class="feed-list" id="journalFeed">
+          <div class="empty-state">Kayıtlar yükleniyor...</div>
         </div>
       </section>
     </div>
   </main>
 
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 style="margin:0 0 6px; font-size:19px;">Yönetici Girişi</h2>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary);">Kayıt silme yetkisini açmak için şifreyi girin.</p>
+      <input type="password" id="adminPinInput" class="apple-input" placeholder="Yönetici şifresi" style="text-align:center; margin-bottom:12px;" onkeydown="if(event.key==='Enter') verifyAdmin()" />
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button type="button" class="pill-btn" onclick="closeAdminModal()">Vazgeç</button>
+        <button type="button" class="pill-btn primary" onclick="verifyAdmin()">Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSrPXG9ZnFit7yWBXT1uOP4P9BevYK2yJZtWgxkvsq8lN5dGh2RvlYUsrr40xubeGxHA/exec";
-    const STORAGE_POSTS_KEY = "aile_blog_posts";
-    const STORAGE_DELETED_KEY = "aile_blog_deleted_ids";
-    const STORAGE_DRAFT_KEY = "aile_blog_draft_v1";
-    const STORAGE_LIKES_KEY = "aile_blog_user_likes_v1";
+    const ADMIN_PIN = "2026";
+    const STORAGE_POSTS_KEY = "aile_ag_gunlugu_posts";
+    const STORAGE_DELETED_KEY = "aile_ag_gunlugu_deleted_ids";
+    const STORAGE_DRAFT_KEY = "aile_ag_gunlugu_draft_v1";
+    const STORAGE_LIKES_KEY = "aile_ag_gunlugu_likes_v1";
+    const STORAGE_ADMIN_KEY = "aile_ag_gunlugu_admin_active";
 
-    const SAMPLE_POSTS = [
+    const SAMPLE_ENTRIES = [
       {
         id: "sample_1",
         name: "Örnek Öğrenci • Elif Yılmaz",
         grade: "6-A",
         topic: "Aile Neden Önemlidir?",
         text: "Aile, insanın dünyaya gözlerini açtığı ilk ve en sıcak yuvadır. Sevgi, saygı ve güven duygularını ilk olarak ailemizden öğreniriz. Zor bir gün geçirdiğimizde bizi anlayan ve destekleyen en yakın dostlarımız aile üyelerimizdir. Birlikte yenilen akşam yemekleri ve paylaşılan hatıralar bağlarımızı daha da güçlendirir. Bu yüzden aile, toplumun en değerli temel taşıdır.",
-        date: "Örnek Yazı",
+        date: "Örnek Kayıt",
         baseLikes: 4
       }
     ];
 
-    let allPostsCache = [];
+    let allEntriesCache = [];
     let isPublishing = false;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function isAdmin() {
+      return sessionStorage.getItem(STORAGE_ADMIN_KEY) === "1";
+    }
+
+    function updateAdminUI() {
+      const active = isAdmin();
+      document.getElementById("adminBadge").style.display = active ? "inline-flex" : "none";
+      document.getElementById("adminLogoutBtn").style.display = active ? "inline-flex" : "none";
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 80);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        sessionStorage.setItem(STORAGE_ADMIN_KEY, "1");
+        closeAdminModal();
+        updateAdminUI();
+        renderFilteredFeed();
+        showToast("Yönetici modu aktif edildi.");
+      } else {
+        showToast("Şifre hatalı.");
+        document.getElementById("adminPinInput").value = "";
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(STORAGE_ADMIN_KEY);
+      updateAdminUI();
+      renderFilteredFeed();
+      showToast("Yönetici modundan çıkıldı.");
+    }
+
+    document.getElementById("secretBrandTrigger").addEventListener("click", () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -569,15 +670,11 @@
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    function getPostId(p) {
+    function getEntryId(p) {
       return String(p.id || `${p.name || ""}__${p.date || ""}__${p.text || ""}`);
     }
 
@@ -585,27 +682,21 @@
       try {
         const arr = JSON.parse(localStorage.getItem(STORAGE_DELETED_KEY) || "[]");
         return new Set(Array.isArray(arr) ? arr.map(String) : []);
-      } catch {
-        return new Set();
-      }
+      } catch { return new Set(); }
     }
 
-    function getLocalPosts() {
+    function getLocalEntries() {
       try {
         const arr = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || "[]");
         return Array.isArray(arr) ? arr.filter(p => p && typeof p.text === "string" && p.text.trim()) : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function getUserLikedSet() {
       try {
         const arr = JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || "[]");
         return new Set(Array.isArray(arr) ? arr.map(String) : []);
-      } catch {
-        return new Set();
-      }
+      } catch { return new Set(); }
     }
 
     function saveUserLikedSet(set) {
@@ -615,11 +706,7 @@
     function countSentences(text) {
       const cleaned = String(text || "").trim();
       if (!cleaned) return 0;
-      return cleaned
-        .split(/[.!?…]+/)
-        .map(s => s.trim())
-        .filter(s => /[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(s) && s.length > 2)
-        .length;
+      return cleaned.split(/[.!?…]+/).map(s => s.trim()).filter(s => /[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(s) && s.length > 2).length;
     }
 
     function onTextInput() {
@@ -628,7 +715,7 @@
     }
 
     function appendStarter(sentence) {
-      const ta = document.getElementById("blogText");
+      const ta = document.getElementById("journalText");
       const current = ta.value;
       const needsSpace = current && !/\s$/.test(current);
       ta.value = current + (needsSpace ? " " : "") + sentence;
@@ -637,26 +724,26 @@
     }
 
     function updateSentenceMeter() {
-      const text = document.getElementById("blogText").value;
+      const text = document.getElementById("journalText").value;
       const count = countSentences(text);
       const fill = document.getElementById("meterFill");
       const status = document.getElementById("sentenceStatus");
       const hint = document.getElementById("sentenceHint");
 
-      status.textContent = `Cümle: ${count} / 5–6`;
+      status.textContent = `Cümle: ${count} / 5-6`;
       fill.style.width = Math.min(100, (count / 6) * 100) + "%";
 
       if (count >= 5 && count <= 6) {
         fill.classList.add("ideal");
-        hint.textContent = "✓ İdeal uzunlukta!";
-        hint.style.color = "var(--accent-green)";
+        hint.textContent = "İdeal uzunlukta";
+        hint.style.color = "var(--success)";
       } else if (count > 6) {
         fill.classList.remove("ideal");
-        hint.textContent = "Biraz kısaltabilirsin";
-        hint.style.color = "var(--accent-orange)";
+        hint.textContent = "Biraz kısaltabilirsiniz";
+        hint.style.color = "var(--warning)";
       } else {
         fill.classList.remove("ideal");
-        hint.textContent = `${Math.max(0, 5 - count)} cümle daha ekle`;
+        hint.textContent = `${Math.max(0, 5 - count)} cümle daha ekleyin`;
         hint.style.color = "var(--text-secondary)";
       }
     }
@@ -665,12 +752,10 @@
       const draft = {
         name: document.getElementById("studentName").value,
         grade: document.getElementById("studentGrade").value,
-        topic: document.getElementById("blogTopic").value,
-        text: document.getElementById("blogText").value
+        topic: document.getElementById("journalTopic").value,
+        text: document.getElementById("journalText").value
       };
-      try {
-        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(draft));
-      } catch {}
+      try { localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(draft)); } catch {}
     }
 
     function restoreDraft() {
@@ -680,19 +765,19 @@
         const draft = JSON.parse(raw);
         if (draft.name) document.getElementById("studentName").value = draft.name;
         if (draft.grade) document.getElementById("studentGrade").value = draft.grade;
-        if (draft.topic) document.getElementById("blogTopic").value = draft.topic;
-        if (draft.text) document.getElementById("blogText").value = draft.text;
+        if (draft.topic) document.getElementById("journalTopic").value = draft.topic;
+        if (draft.text) document.getElementById("journalText").value = draft.text;
       } catch {}
     }
 
     function clearForm() {
-      document.getElementById("blogText").value = "";
+      document.getElementById("journalText").value = "";
       localStorage.removeItem(STORAGE_DRAFT_KEY);
       updateSentenceMeter();
       showToast("Yazı alanı temizlendi.");
     }
 
-    async function fetchSheetPosts(timeoutMs = 6500) {
+    async function fetchSheetEntries(timeoutMs = 6500) {
       if (!SCRIPT_URL || !SCRIPT_URL.startsWith("https://")) return [];
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -708,33 +793,32 @@
       }
     }
 
-    async function publishBlog() {
+    async function publishEntry() {
       if (isPublishing) return;
 
       const name = document.getElementById("studentName").value.trim();
       const grade = document.getElementById("studentGrade").value.trim() || "Öğrenci";
-      const topic = document.getElementById("blogTopic").value;
-      const text = document.getElementById("blogText").value.trim();
+      const topic = document.getElementById("journalTopic").value;
+      const text = document.getElementById("journalText").value.trim();
       const count = countSentences(text);
 
       if (!name) {
-        showToast("Lütfen adını ve soyadını yaz!");
+        showToast("Lütfen adınızı ve soyadınızı yazın.");
         document.getElementById("studentName").focus();
         return;
       }
       if (!text || count < 4) {
-        showToast("Lütfen en az 5 cümlelik bir aile yazısı yaz!");
-        document.getElementById("blogText").focus();
+        showToast("Lütfen en az 5 cümlelik bir aile yazısı yazın.");
+        document.getElementById("journalText").focus();
         return;
       }
 
       isPublishing = true;
       const btn = document.getElementById("publishBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ Yayınlanıyor...";
 
-      const post = {
-        id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      const entry = {
+        id: `entry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         name,
         grade,
         topic,
@@ -743,82 +827,108 @@
         baseLikes: 1
       };
 
-      const localPosts = getLocalPosts();
-      localPosts.unshift(post);
-      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(localPosts));
+      const localEntries = getLocalEntries();
+      localEntries.unshift(entry);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(localEntries));
 
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(post)
+          body: JSON.stringify(entry)
         });
-        showToast("🎉 Yazın Sınıf Panosunda yayınlandı!");
+        showToast("Yazınız Ağ Günlüğünde yayınlandı.");
       } catch {
         showToast("Yazı panoya eklendi ve cihazda yedeklendi.");
       } finally {
-        document.getElementById("blogText").value = "";
+        document.getElementById("journalText").value = "";
         localStorage.removeItem(STORAGE_DRAFT_KEY);
         updateSentenceMeter();
-        await loadPosts(false);
+        await loadEntries(false);
         isPublishing = false;
         btn.disabled = false;
-        btn.textContent = "🚀 Sınıf Panosunda Yayınla";
       }
     }
 
-    async function loadPosts(manual) {
+    async function deleteEntry(entryId) {
+      if (!isAdmin()) return;
+
+      const localEntries = getLocalEntries().filter(p => getEntryId(p) !== entryId);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(localEntries));
+
+      const deleted = getDeletedIds();
+      deleted.add(entryId);
+      localStorage.setItem(STORAGE_DELETED_KEY, JSON.stringify([...deleted]));
+
+      allEntriesCache = allEntriesCache.filter(p => getEntryId(p) !== entryId);
+      document.getElementById("postCountChip").textContent = `${allEntriesCache.length} Kayıt`;
+      renderFilteredFeed();
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete", id: entryId })
+        });
+        showToast("Kayıt kalıcı olarak silindi.");
+      } catch {
+        showToast("Kayıt silindi; sunucu bağlantısı yenilendiğinde eşlenecek.");
+      }
+    }
+
+    async function loadEntries(manual) {
       const refreshBtn = document.getElementById("refreshBtn");
       if (manual && refreshBtn) refreshBtn.disabled = true;
 
       const deletedIds = getDeletedIds();
-      const localPosts = getLocalPosts();
-      const sheetPosts = await fetchSheetPosts();
+      const localEntries = getLocalEntries();
+      const sheetEntries = await fetchSheetEntries();
 
-      const merged = [...localPosts, ...sheetPosts];
+      const merged = [...localEntries, ...sheetEntries];
       const seen = new Set();
       const cleaned = [];
 
       for (const item of merged) {
         if (!item || !item.text) continue;
-        const pid = getPostId(item);
+        const pid = getEntryId(item);
         if (deletedIds.has(pid) || seen.has(pid)) continue;
         seen.add(pid);
         cleaned.push(item);
       }
 
-      allPostsCache = cleaned.length > 0 ? cleaned : SAMPLE_POSTS;
-      document.getElementById("postCountChip").textContent = `${allPostsCache.length} Yazı`;
+      allEntriesCache = cleaned.length > 0 ? cleaned : SAMPLE_ENTRIES.filter(p => !deletedIds.has(getEntryId(p)));
+      document.getElementById("postCountChip").textContent = `${allEntriesCache.length} Kayıt`;
       renderFilteredFeed();
 
       if (manual) {
-        showToast("Sınıf panosu güncellendi!");
+        showToast("Ağ günlüğü panosu güncellendi.");
         if (refreshBtn) refreshBtn.disabled = false;
       }
     }
 
     function renderFilteredFeed() {
-      const feed = document.getElementById("blogFeed");
+      const feed = document.getElementById("journalFeed");
       const query = (document.getElementById("searchInput").value || "").trim().toLocaleLowerCase("tr-TR");
       const selectedTopic = document.getElementById("topicFilter").value;
       const likedSet = getUserLikedSet();
+      const admin = isAdmin();
 
-      const filtered = allPostsCache.filter(p => {
+      const filtered = allEntriesCache.filter(p => {
         const topicOk = selectedTopic === "ALL" || (p.topic || "Aile Neden Önemlidir?") === selectedTopic;
         if (!topicOk) return false;
         if (!query) return true;
-        const hay = `${p.name || ""} ${p.grade || ""} ${p.topic || ""} ${p.text || ""}`.toLocaleLowerCase("tr-TR");
-        return hay.includes(query);
+        return `${p.name || ""} ${p.grade || ""} ${p.topic || ""} ${p.text || ""}`.toLocaleLowerCase("tr-TR").includes(query);
       });
 
       if (!filtered.length) {
-        feed.innerHTML = `<div class="empty-state">Arama veya konu filtresine uygun yazı bulunamadı.</div>`;
+        feed.innerHTML = `<div class="empty-state">Gösterilecek kayıt bulunamadı.</div>`;
         return;
       }
 
       feed.innerHTML = filtered.map((p, idx) => {
-        const pid = getPostId(p);
+        const pid = getEntryId(p);
         const isLiked = likedSet.has(pid);
         const baseLikes = Number(p.baseLikes ?? ((idx % 4) + 1));
         const totalLikes = baseLikes + (isLiked ? 1 : 0);
@@ -826,50 +936,60 @@
         return `
           <article class="post-card">
             <div class="post-meta">
-              <span class="post-author">👤 ${escapeHtml(p.name || "Öğrenci")} ${p.grade ? `(${escapeHtml(p.grade)})` : ""}</span>
-              <span class="post-topic">${escapeHtml(p.topic || "Aile Blogu")}</span>
+              <span class="post-author">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ${escapeHtml(p.name || "Öğrenci")} ${p.grade ? `(${escapeHtml(p.grade)})` : ""}
+              </span>
+              <span class="post-topic">${escapeHtml(p.topic || "Ağ Günlüğü")}</span>
             </div>
             <p class="post-body">${escapeHtml(p.text || "")}</p>
             <div class="post-foot">
               <span>${escapeHtml(String(p.date || ""))}</span>
-              <button type="button" class="like-btn ${isLiked ? "liked" : ""}" onclick='toggleLike(${JSON.stringify(pid)})'>
-                ${isLiked ? "❤️" : "🤍"} Beğen (<span>${totalLikes}</span>)
-              </button>
+              <div class="foot-actions">
+                <button type="button" class="like-btn ${isLiked ? "liked" : ""}" onclick='toggleLike(${JSON.stringify(pid)})'>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span>${totalLikes}</span>
+                </button>
+                ${admin ? `
+                  <button type="button" class="pill-btn danger" style="padding:5px 10px; font-size:12px;" onclick='deleteEntry(${JSON.stringify(pid)})'>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                    Sil
+                  </button>
+                ` : ""}
+              </div>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function toggleLike(postId) {
+    function toggleLike(entryId) {
       const likedSet = getUserLikedSet();
-      if (likedSet.has(postId)) {
-        likedSet.delete(postId);
-      } else {
-        likedSet.add(postId);
-      }
+      if (likedSet.has(entryId)) likedSet.delete(entryId);
+      else likedSet.add(entryId);
       saveUserLikedSet(likedSet);
       renderFilteredFeed();
     }
 
-    async function copyBlogText() {
-      const text = document.getElementById("blogText").value.trim();
+    async function copyEntryText() {
+      const text = document.getElementById("journalText").value.trim();
       if (!text) {
         showToast("Kopyalanacak bir yazı yok.");
         return;
       }
       try {
         await navigator.clipboard.writeText(text);
-        showToast("📋 Yazın panoya kopyalandı!");
+        showToast("Yazınız panoya kopyalandı.");
       } catch {
-        showToast("Kopyalama desteklenmedi, metni elle seçebilirsin.");
+        showToast("Kopyalama desteklenmedi, metni elle seçebilirsiniz.");
       }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      updateAdminUI();
       restoreDraft();
       updateSentenceMeter();
-      loadPosts(false);
+      loadEntries(false);
     });
   </script>
 </body>
